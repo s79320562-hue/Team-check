@@ -1,0 +1,25 @@
+
+-- Rivals Team Check
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+
+local localPlayer = Players.LocalPlayer
+
+-- Check if a player is an enemy (not on your team)
+local function isEnemy(player)
+    if player == localPlayer then return false end
+    if not player.Character then return false end
+
+    local humanoid = player.Character:FindFirstChildOfClass("Humanoid")
+    if not humanoid or humanoid.Health <= 0 then return false end
+
+    -- Team check
+    if localPlayer.Team and player.Team then
+        if player.Team == localPlayer.Team then
+            return false -- same team, skip
+        end
+    end
+
+    return true
+end
