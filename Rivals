@@ -1,4 +1,3 @@
-
 -- Rivals Team Check
 
 local Players = game:GetService("Players")
